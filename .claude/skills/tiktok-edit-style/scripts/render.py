@@ -78,12 +78,12 @@ def layer():
 
 # ---------- các kiểu chữ ----------
 
-def make_caption(text, dark=False):
+def make_caption(text, dark=False, y=.715):
     im = layer()
     if dark:
         text_block(im, int(H * .715), text, font("sans_semibold", 44), STYLE["ink"], shadow=False, max_w=900)
     else:
-        text_block(im, int(H * .715), text, font("sans_semibold", 46), "white", shadow=True, max_w=900)
+        text_block(im, int(H * y), text, font("sans_semibold", 46), "white", shadow=True, max_w=900)
     return im
 
 
@@ -337,7 +337,7 @@ def main():
     for c in caps:
         s, e = float(c["start"]), float(c["end"])
         on_card = any(float(k["start"]) <= s < float(k["end"]) for k in cards)
-        png_layer(make_caption(c["text"], dark=on_card), s, e, fade=False)
+        png_layer(make_caption(c["text"], dark=on_card, y=plan.get("caption_y", .715)), s, e, fade=False)
 
     fx = flash_fx(plan.get("flash", []))
     out_size = "540:960" if a.preview else f"{W}:{H}"

@@ -74,6 +74,7 @@ Mẫu đầy đủ: `examples/plan.example.json`. Thời gian (`start`/`end`) t�
 Các tuỳ chọn:
 - `grade`: `none` | `clean` | `warm` | `film`.
 - Keyword `color`: `pink` | `white` | mã hex.
+- `caption_y` (0–1, mặc định 0.715): đổi vị trí phụ đề trên video, dùng khi keyword đặt `"pos": "low"` (vd 0.555) để không đè nhau. Phụ đề trên card giữ nguyên.
 - Card `media` nhận ảnh hoặc video (video có `src_in`). `media_box: [x, y, w, h]` đổi vùng đặt media. `big_y` (0–1) đổi vị trí chữ to.
 
 Quy tắc chồng lớp: b-roll và card nằm dưới chữ; chữ nằm theo thứ tự trong `overlays`; phụ đề nằm trên cùng.
