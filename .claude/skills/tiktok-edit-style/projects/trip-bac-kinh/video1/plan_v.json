@@ -5,25 +5,11 @@
  "audio": "work/mix_v.wav",
  "captions": "captions_v.json",
  "caption_style": "pill",
- "flash": [
-  {
-   "times": [
-    5.1,
-    9.0,
-    20.0,
-    28.0,
-    42.85
-   ],
-   "power": 0.35,
-   "punch": 1.05,
-   "shake": 0
-  }
- ],
  "overlays": [
   {
    "type": "png",
-   "start": 0,
-   "end": 49.05,
+   "start": 0.0,
+   "end": 48.3,
    "src": "../brand/logo_overlay.png"
   },
   {
@@ -41,7 +27,7 @@
   {
    "type": "stack",
    "start": 1.45,
-   "end": 3.7,
+   "end": 4.02,
    "y": 0.21,
    "lines": [
     {
@@ -49,15 +35,16 @@
      "style": "small"
     },
     {
-     "text": "Bắc Kinh 5 ngày",
-     "style": "caps"
+     "text": "Bắc Kinh 7 ngày 6 đêm",
+     "style": "caps",
+     "size": 62
     }
    ]
   },
   {
    "type": "stack",
-   "start": 3.7,
-   "end": 5.05,
+   "start": 4.02,
+   "end": 5.37,
    "y": 0.21,
    "lines": [
     {
@@ -65,8 +52,9 @@
      "style": "small"
     },
     {
-     "text": "Bắc Kinh 5 ngày",
-     "style": "caps"
+     "text": "Bắc Kinh 7 ngày 6 đêm",
+     "style": "caps",
+     "size": 62
     },
     {
      "text": "hết bao nhiêu tiền?",
@@ -76,8 +64,8 @@
   },
   {
    "type": "stack",
-   "start": 5.35,
-   "end": 6.85,
+   "start": 5.67,
+   "end": 7.17,
    "y": 0.21,
    "lines": [
     {
@@ -93,8 +81,8 @@
   },
   {
    "type": "stack",
-   "start": 7.0,
-   "end": 8.95,
+   "start": 7.32,
+   "end": 9.27,
    "y": 0.21,
    "lines": [
     {
@@ -111,12 +99,12 @@
   },
   {
    "type": "stack",
-   "start": 9.17,
-   "end": 12.45,
+   "start": 9.49,
+   "end": 12.23,
    "y": 0.21,
    "lines": [
     {
-     "text": "Khách sạn 4 đêm · phòng đôi",
+     "text": "Khách sạn · phòng đôi",
      "style": "small"
     },
     {
@@ -129,12 +117,12 @@
   },
   {
    "type": "stack",
-   "start": 12.76,
-   "end": 14.75,
+   "start": 12.54,
+   "end": 14.0,
    "y": 0.21,
    "lines": [
     {
-     "text": "Ăn uống 5 ngày",
+     "text": "Ăn uống",
      "style": "small"
     },
     {
@@ -147,8 +135,8 @@
   },
   {
    "type": "stack",
-   "start": 14.94,
-   "end": 17.2,
+   "start": 14.19,
+   "end": 16.45,
    "y": 0.21,
    "lines": [
     {
@@ -165,8 +153,8 @@
   },
   {
    "type": "stack",
-   "start": 17.35,
-   "end": 19.8,
+   "start": 16.6,
+   "end": 19.05,
    "y": 0.21,
    "lines": [
     {
@@ -183,8 +171,8 @@
   },
   {
    "type": "stack",
-   "start": 20.0,
-   "end": 22.5,
+   "start": 19.25,
+   "end": 21.75,
    "y": 0.21,
    "lines": [
     {
@@ -201,8 +189,8 @@
   },
   {
    "type": "stack",
-   "start": 22.5,
-   "end": 23.2,
+   "start": 21.75,
+   "end": 22.45,
    "y": 0.21,
    "lines": [
     {
@@ -224,8 +212,8 @@
   },
   {
    "type": "stack",
-   "start": 23.24,
-   "end": 27.95,
+   "start": 22.49,
+   "end": 27.2,
    "y": 0.21,
    "lines": [
     {
@@ -242,21 +230,21 @@
   },
   {
    "type": "card",
-   "start": 28.0,
-   "end": 34.7
+   "start": 27.25,
+   "end": 33.95
   },
   {
    "type": "label",
-   "start": 28.2,
-   "end": 34.7,
-   "text": "Tour TRIP trọn gói",
+   "start": 27.45,
+   "end": 33.95,
+   "text": "Tour TRIP 7N6Đ trọn gói",
    "color": "yellow",
    "y": 0.16
   },
   {
    "type": "stack",
-   "start": 29.57,
-   "end": 32.59,
+   "start": 28.82,
+   "end": 31.84,
    "y": 0.3,
    "slide": false,
    "lines": [
@@ -270,8 +258,8 @@
   },
   {
    "type": "stack",
-   "start": 32.59,
-   "end": 34.7,
+   "start": 31.84,
+   "end": 33.95,
    "y": 0.33,
    "slide": false,
    "lines": [
@@ -291,16 +279,16 @@
   },
   {
    "type": "label",
-   "start": 34.75,
-   "end": 40.5,
+   "start": 34.0,
+   "end": 39.75,
    "text": "Đã gồm",
    "color": "pink",
    "y": 0.12
   },
   {
    "type": "label",
-   "start": 35.0,
-   "end": 40.5,
+   "start": 34.25,
+   "end": 39.75,
    "text": "Vé máy bay khứ hồi",
    "color": "blue",
    "y": 0.2,
@@ -308,8 +296,8 @@
   },
   {
    "type": "label",
-   "start": 35.85,
-   "end": 40.5,
+   "start": 35.1,
+   "end": 39.75,
    "text": "Khách sạn",
    "color": "yellow",
    "y": 0.265,
@@ -317,8 +305,8 @@
   },
   {
    "type": "label",
-   "start": 36.69,
-   "end": 40.5,
+   "start": 35.94,
+   "end": 39.75,
    "text": "Ăn uống",
    "color": "green",
    "y": 0.33,
@@ -326,8 +314,8 @@
   },
   {
    "type": "label",
-   "start": 37.55,
-   "end": 40.5,
+   "start": 36.8,
+   "end": 39.75,
    "text": "Vé tham quan",
    "color": "blue",
    "y": 0.395,
@@ -335,8 +323,8 @@
   },
   {
    "type": "label",
-   "start": 38.55,
-   "end": 40.5,
+   "start": 37.8,
+   "end": 39.75,
    "text": "Hướng dẫn viên + hỗ trợ visa",
    "color": "yellow",
    "y": 0.46,
@@ -344,8 +332,8 @@
   },
   {
    "type": "stack",
-   "start": 40.59,
-   "end": 42.8,
+   "start": 39.84,
+   "end": 42.05,
    "y": 0.21,
    "lines": [
     {
@@ -361,8 +349,8 @@
   },
   {
    "type": "stack",
-   "start": 43.35,
-   "end": 45.85,
+   "start": 42.6,
+   "end": 45.1,
    "y": 0.21,
    "lines": [
     {
@@ -379,8 +367,8 @@
   },
   {
    "type": "stack",
-   "start": 45.91,
-   "end": 49.05,
+   "start": 45.16,
+   "end": 48.3,
    "y": 0.24,
    "lines": [
     {
@@ -397,7 +385,64 @@
   }
  ],
  "music": {
-  "src": "music/02-nhac-trung-khong-loi-105bpm-64s.mp3",
+  "src": "../trip3/music02.mp3",
   "volume": 0.07
- }
+ },
+ "fx": [
+  {
+   "type": "frameflick",
+   "t": 5.42,
+   "frames": 10,
+   "box": [
+    135,
+    520,
+    810,
+    880
+   ]
+  },
+  {
+   "type": "frameflick",
+   "t": 9.32,
+   "frames": 10,
+   "box": [
+    135,
+    520,
+    810,
+    880
+   ]
+  },
+  {
+   "type": "frameflick",
+   "t": 19.1,
+   "frames": 10,
+   "box": [
+    135,
+    520,
+    810,
+    880
+   ]
+  },
+  {
+   "type": "frameflick",
+   "t": 27.25,
+   "frames": 10,
+   "box": [
+    135,
+    520,
+    810,
+    880
+   ]
+  },
+  {
+   "type": "frameflick",
+   "t": 42.1,
+   "frames": 10,
+   "box": [
+    135,
+    520,
+    810,
+    880
+   ]
+  }
+ ]
 }

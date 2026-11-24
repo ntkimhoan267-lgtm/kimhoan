@@ -2,15 +2,15 @@
 
 Nguyên tắc: dòng đầu chứa từ khoá người ta gõ tìm trên TikTok ("du lịch Bắc Kinh", "tour Trung Quốc", "chi phí"); 1 câu hỏi kéo bình luận; CTA Zalo; 4–6 hashtag, luôn có hashtag series #backinhkhongxa. Thay [số Zalo] trước khi đăng. Ghim bình luận CTA ngay sau khi đăng.
 
-## Video 1 – Chi phí đi Bắc Kinh
+## Video 1 – Chi phí đi Bắc Kinh 7 ngày 6 đêm
 Caption:
-Du lịch Bắc Kinh tự túc hết bao nhiêu tiền? Mình tính thử 5 ngày: khoảng 20 triệu/người (vé máy bay, khách sạn, ăn uống, vé tham quan, visa). Tour TRIP 7 ngày 6 đêm 23.990.000đ, đi thêm Hàng Châu, Thượng Hải, có người lo hết từ visa tới bữa ăn ✈️
+Du lịch Bắc Kinh 7 ngày 6 đêm tự túc hết bao nhiêu tiền? Mình tính thử: khoảng 20 triệu/người (vé máy bay, khách sạn, ăn uống, vé tham quan, visa). Tour TRIP trọn gói 13.990.000đ 👀
 Bạn đoán đi tự túc hết bao nhiêu? Comment cho mình biết nha 👇
-Nhắn Zalo TRIP [số Zalo] để nhận lịch trình chi tiết từng ngày.
+Nhắn Zalo TRIP [số Zalo] để nhận bảng chi phí chi tiết từng ngày.
 #dulichbackinh #tourtrungquoc #dulichtrungquoc #backinhkhongxa #TRIP
 
 Bình luận ghim:
-📌 Tour Bắc Kinh – Hàng Châu – Ô Trấn – Thượng Hải 7N6Đ: 23.990.000đ, gồm vé máy bay, KS 4*, ăn theo chương trình, visa đoàn, HDV tiếng Việt, vé tham quan, bảo hiểm. Chi phí tự túc là ước tính tham khảo (tỷ giá ~3.900đ/tệ, 11/2026). Nhắn Zalo TRIP [số Zalo].
+📌 Tour Bắc Kinh 7N6Đ trọn gói 13.990.000đ — bảng chi phí chi tiết từng ngày + lịch khởi hành: nhắn Zalo TRIP [số Zalo]. Chi phí tự túc là ước tính tham khảo (tỷ giá ~3.900đ/tệ, 11/2026), có thể thay đổi theo mùa.
 
 ## Video 2 – 3 sai lầm khi đi Trung Quốc lần đầu
 Caption:
