@@ -306,6 +306,35 @@
   .foot a { text-decoration: none; }
   .foot a:hover { color: var(--yellow); }
 
+  /* ─── AI fashion lab (lưới full-bleed kiểu lookbook) ─── */
+  #lookbook { background: var(--beige); }
+  #lookbook .chips { margin-top: 20px; }
+  .look-grid { display: flex; gap: 3px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 3px 6px; scrollbar-width: none; }
+  .look-grid::-webkit-scrollbar { display: none; }
+  .look { flex: 0 0 68%; scroll-snap-align: start; text-align: left; background: none; border: 0; padding: 0; color: inherit; }
+  @media (min-width: 640px) { .look { flex-basis: 40%; } }
+  @media (min-width: 1000px) { .look-grid { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; } }
+  .look-img { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #F3F2EF; }
+  .look-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s ease, transform .9s ease; }
+  .look-img .face { opacity: 0; }
+  @media (hover: hover) {
+    .look:hover .look-img .face { opacity: 1; }
+    .look:hover .look-img img { transform: scale(1.03); }
+  }
+  .look-tag { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--cream); font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; }
+  .look-cap { padding: 12px 14px 4px; }
+  .look-cap h3 { font-size: .95rem; font-weight: 600; line-height: 1.3; }
+  .look-cap p { font-size: .8rem; color: var(--text-mid); margin-top: 2px; }
+  .look-statement { font-family: var(--serif); font-size: clamp(1.35rem, 2.9vw, 2.05rem); line-height: 1.32; text-align: center; max-width: 840px; margin: 72px auto 0; }
+  .look-statement em { color: var(--navy-light); }
+  .look-hint { text-align: center; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-mid); margin-top: 18px; }
+  #sheet-lb { border: 0; padding: 0; margin: auto; background: transparent; width: min(92vw, 84vh); max-width: none; color: var(--cream); }
+  #sheet-lb::backdrop { background: rgba(13,27,62,.86); }
+  #sheet-lb img { width: 100%; height: auto; }
+  #sheet-lb .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 2px 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+  #sheet-lb button { background: none; border: 1px solid var(--line-dark); color: var(--cream); border-radius: 999px; padding: 6px 14px; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; }
+  #sheet-lb button:hover { border-color: var(--yellow); color: var(--yellow); }
+
   /* ─── Hiện dần khi cuộn ─── */
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.visible { opacity: 1; transform: none; }
@@ -525,6 +554,83 @@
     <p class="note reveal" data-en="Campaign and ad work done for employers is confidential, so it isn't published here. I'm happy to walk through results and process in an interview."
        data-vi="Các chiến dịch và quảng cáo làm cho công ty là thông tin nội bộ nên không đăng công khai ở đây. Mình sẵn sàng trình bày kết quả và quy trình khi phỏng vấn.">Campaign and ad work done for employers is confidential, so it isn't published here. I'm happy to walk through results and process in an interview.</p>
   </div>
+</section>
+
+<!-- ══════════ AI FASHION LAB ══════════ -->
+<section id="lookbook">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" data-en="AI fashion lab" data-vi="AI fashion lab">AI fashion lab</div>
+      <h2 class="h2" data-en="One cast of &lt;em&gt;AI models&lt;/em&gt;, ready for every drop." data-vi="Một dàn &lt;em&gt;người mẫu AI&lt;/em&gt;, sẵn sàng cho mọi đợt hàng.">One cast of <em>AI models</em>, ready for every drop.</h2>
+      <p class="lead" data-en="For an apparel shop, I design AI models with full character sheets, then dress them in new tees for each collection: sport, culture and street fashion. No photoshoot needed, and the faces stay the same every time." data-vi="Cho một shop bán áo, mình thiết kế người mẫu AI kèm character sheet đầy đủ, rồi mặc áo mới cho từng bộ sưu tập: thể thao, văn hoá, thời trang đường phố. Không cần buổi chụp, mà gương mặt lần nào cũng giống nhau.">For an apparel shop, I design AI models with full character sheets, then dress them in new tees for each collection: sport, culture and street fashion. No photoshoot needed, and the faces stay the same every time.</p>
+      <div class="chips"><span class="chip" data-en="Sport" data-vi="Thể thao">Sport</span><span class="chip" data-en="Culture" data-vi="Văn hoá">Culture</span><span class="chip" data-en="Street fashion" data-vi="Thời trang đường phố">Street fashion</span><span class="chip" data-en="Character sheet" data-vi="Character sheet">Character sheet</span></div>
+    </div>
+  </div>
+  <div class="look-grid reveal">
+    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-1.jpg" data-label="Model 01 — Bleached crop" aria-label="Model 01: Bleached crop. Open the full character sheet">
+      <div class="look-img">
+        <span class="look-tag">Model 01</span>
+        <img src="images/ai-fashion/look-1.jpg" alt="AI model 01, front and side view: bleached crop, washed denim shorts · retro runners" loading="lazy" width="600" height="800">
+        <img class="face" src="images/ai-fashion/face-1.jpg" alt="" loading="lazy" width="600" height="800">
+      </div>
+      <div class="look-cap">
+        <h3 data-en="Bleached crop" data-vi="Tóc bạch kim">Bleached crop</h3>
+        <p data-en="Washed denim shorts · retro runners" data-vi="Short denim wash · giày retro">Washed denim shorts · retro runners</p>
+      </div>
+    </button>
+    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-2.jpg" data-label="Model 02 — Curly fade" aria-label="Model 02: Curly fade. Open the full character sheet">
+      <div class="look-img">
+        <span class="look-tag">Model 02</span>
+        <img src="images/ai-fashion/look-2.jpg" alt="AI model 02, front and side view: curly fade, black denim shorts · silver runners" loading="lazy" width="600" height="800">
+        <img class="face" src="images/ai-fashion/face-2.jpg" alt="" loading="lazy" width="600" height="800">
+      </div>
+      <div class="look-cap">
+        <h3 data-en="Curly fade" data-vi="Tóc xoăn fade">Curly fade</h3>
+        <p data-en="Black denim shorts · silver runners" data-vi="Short denim đen · giày chạy màu bạc">Black denim shorts · silver runners</p>
+      </div>
+    </button>
+    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-3.jpg" data-label="Model 03 — Curly mullet" aria-label="Model 03: Curly mullet. Open the full character sheet">
+      <div class="look-img">
+        <span class="look-tag">Model 03</span>
+        <img src="images/ai-fashion/look-3.jpg" alt="AI model 03, front and side view: curly mullet, baggy jeans · leather shoes · tattoos" loading="lazy" width="600" height="800">
+        <img class="face" src="images/ai-fashion/face-3.jpg" alt="" loading="lazy" width="600" height="800">
+      </div>
+      <div class="look-cap">
+        <h3 data-en="Curly mullet" data-vi="Mullet xoăn">Curly mullet</h3>
+        <p data-en="Baggy jeans · leather shoes · tattoos" data-vi="Jeans ống rộng · giày da · hình xăm">Baggy jeans · leather shoes · tattoos</p>
+      </div>
+    </button>
+    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-4.jpg" data-label="Model 04 — Slick back" aria-label="Model 04: Slick back. Open the full character sheet">
+      <div class="look-img">
+        <span class="look-tag">Model 04</span>
+        <img src="images/ai-fashion/look-4.jpg" alt="AI model 04, front and side view: slick back, cargo shorts · work boots" loading="lazy" width="600" height="800">
+        <img class="face" src="images/ai-fashion/face-4.jpg" alt="" loading="lazy" width="600" height="800">
+      </div>
+      <div class="look-cap">
+        <h3 data-en="Slick back" data-vi="Tóc vuốt ngược">Slick back</h3>
+        <p data-en="Cargo shorts · work boots" data-vi="Short túi hộp · giày boots">Cargo shorts · work boots</p>
+      </div>
+    </button>
+    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-5.jpg" data-label="Model 05 — Mature look" aria-label="Model 05: Mature look. Open the full character sheet">
+      <div class="look-img">
+        <span class="look-tag">Model 05</span>
+        <img src="images/ai-fashion/look-5.jpg" alt="AI model 05, front and side view: mature look, same cargo fit, an older face" loading="lazy" width="600" height="800">
+        <img class="face" src="images/ai-fashion/face-5.jpg" alt="" loading="lazy" width="600" height="800">
+      </div>
+      <div class="look-cap">
+        <h3 data-en="Mature look" data-vi="Gương mặt trung niên">Mature look</h3>
+        <p data-en="Same cargo fit, an older face" data-vi="Cùng outfit cargo, khác độ tuổi">Same cargo fit, an older face</p>
+      </div>
+    </button>
+  </div>
+  <div class="wrap">
+    <p class="look-statement reveal" data-en="Each model has a &lt;em&gt;character sheet&lt;/em&gt;: front, side, back and close-ups, so the same face shows up in every &lt;em&gt;video&lt;/em&gt; and every &lt;em&gt;product shot&lt;/em&gt;." data-vi="Mỗi người mẫu có một &lt;em&gt;character sheet&lt;/em&gt;: chính diện, nghiêng, sau lưng và cận mặt, để cùng một gương mặt xuất hiện trong mọi &lt;em&gt;video&lt;/em&gt; và mọi &lt;em&gt;ảnh sản phẩm&lt;/em&gt;.">Each model has a <em>character sheet</em>: front, side, back and close-ups, so the same face shows up in every <em>video</em> and every <em>product shot</em>.</p>
+    <p class="look-hint" data-en="Hover for the close-up · tap a model for the full sheet" data-vi="Rê chuột để xem cận mặt · bấm vào người mẫu để mở cả sheet">Hover for the close-up · tap a model for the full sheet</p>
+  </div>
+  <dialog id="sheet-lb" aria-label="Character sheet">
+    <img src="" alt="" width="1024" height="1024">
+    <div class="lb-bar"><span class="lb-label"></span><button type="button" class="lb-close" data-en="Close ✕" data-vi="Đóng ✕">Close ✕</button></div>
+  </dialog>
 </section>
 
 <!-- ══════════ QUY TRÌNH ══════════ -->
@@ -924,6 +1030,18 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); car.scrollBy({ left:  step(), behavior:'smooth' }); }
       if (e.key === 'ArrowLeft')  { e.preventDefault(); car.scrollBy({ left: -step(), behavior:'smooth' }); }
     });
+  })();
+  // ─── AI fashion lab: mở character sheet ───
+  (function () {
+    const lb = document.getElementById('sheet-lb');
+    if (!lb || typeof lb.showModal !== 'function') return;
+    const img = lb.querySelector('img'), label = lb.querySelector('.lb-label');
+    document.querySelectorAll('.look').forEach(card => card.addEventListener('click', () => {
+      img.src = card.dataset.sheet; img.alt = card.dataset.label + ' — character sheet';
+      label.textContent = card.dataset.label; lb.showModal();
+    }));
+    lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   })();
 </script>
 </body>
