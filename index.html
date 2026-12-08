@@ -311,7 +311,7 @@
   #lookbook .chips { margin-top: 20px; }
   .look-grid { display: flex; gap: 3px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 3px 6px; scrollbar-width: none; }
   .look-grid::-webkit-scrollbar { display: none; }
-  .look { flex: 0 0 68%; scroll-snap-align: start; text-align: left; background: none; border: 0; padding: 0; color: inherit; }
+  .look { flex: 0 0 68%; scroll-snap-align: start; }
   @media (min-width: 640px) { .look { flex-basis: 40%; } }
   @media (min-width: 1000px) { .look-grid { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; } }
   .look-img { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #F3F2EF; }
@@ -321,7 +321,22 @@
     .look:hover .look-img .face { opacity: 1; }
     .look:hover .look-img img { transform: scale(1.03); }
   }
-  .look-tag { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--cream); font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; }
+  .look-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+  .look-heart { position: absolute; top: 8px; right: 8px; z-index: 2; width: 38px; height: 38px; display: grid; place-items: center; border: 0; background: none; padding: 0; color: var(--navy); }
+  .look-heart svg { width: 22px; height: 22px; fill: transparent; stroke: currentColor; stroke-width: 1.6; transition: fill .2s, transform .2s; }
+  .look-heart:hover svg { transform: scale(1.1); }
+  .look-heart[aria-pressed="true"] svg { fill: currentColor; animation: heart-pop .35s ease; }
+  @keyframes heart-pop { 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  .look-themes { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; background: rgba(245,240,224,.9); padding: 10px 14px 12px; pointer-events: none; transform: translateY(101%); transition: transform .35s ease; display: none; }
+  .look-themes small { display: block; font-size: .7rem; color: var(--text-mid); margin-bottom: 4px; }
+  .look-themes div { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .86rem; font-weight: 500; }
+  .look-themes-m { font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; color: var(--text-mid); margin-top: 6px; }
+  @media (hover: hover) {
+    .look-themes { display: block; }
+    .look:hover .look-themes, .look:has(:focus-visible) .look-themes { transform: none; }
+    .look-themes-m { display: none; }
+  }
+  .look-tag { position: absolute; top: 12px; left: 12px; z-index: 2; pointer-events: none; background: var(--cream); font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; }
   .look-cap { padding: 12px 14px 4px; }
   .look-cap h3 { font-size: .95rem; font-weight: 600; line-height: 1.3; }
   .look-cap p { font-size: .8rem; color: var(--text-mid); margin-top: 2px; }
@@ -341,6 +356,8 @@
   :focus-visible { outline: 2px solid var(--navy-light); outline-offset: 3px; }
   .dark :focus-visible { outline-color: var(--yellow); }
   @media (prefers-reduced-motion: reduce) {
+    .look-heart[aria-pressed="true"] svg { animation: none; }
+    .look-themes { transition: none; }
     html { scroll-behavior: auto; }
     .marquee-track { animation-duration: 90s; } /* vẫn chạy nhưng chậm, rê chuột để dừng */
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -567,65 +584,90 @@
     </div>
   </div>
   <div class="look-grid reveal">
-    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-1.jpg" data-label="Model 01 — Bleached crop" aria-label="Model 01: Bleached crop. Open the full character sheet">
+    <article class="look">
       <div class="look-img">
+        <button class="look-open" type="button" data-sheet="images/ai-fashion/sheet-1.jpg" data-label="Model 01 — Bleached crop" aria-label="Model 01: Bleached crop. Open the full character sheet">
+          <img src="images/ai-fashion/look-1.jpg" alt="AI model 01, front and side view: bleached crop, washed denim shorts · retro runners" loading="lazy" width="600" height="800">
+          <img class="face" src="images/ai-fashion/face-1.jpg" alt="" loading="lazy" width="600" height="800">
+        </button>
         <span class="look-tag">Model 01</span>
-        <img src="images/ai-fashion/look-1.jpg" alt="AI model 01, front and side view: bleached crop, washed denim shorts · retro runners" loading="lazy" width="600" height="800">
-        <img class="face" src="images/ai-fashion/face-1.jpg" alt="" loading="lazy" width="600" height="800">
+        <button class="look-heart" type="button" aria-pressed="false" data-id="model-01" aria-label="Like Model 01"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
+        <div class="look-themes"><small data-en="Themes" data-vi="Chủ đề">Themes</small><div><span data-en="Sport" data-vi="Thể thao">Sport</span><span data-en="Culture" data-vi="Văn hoá">Culture</span><span data-en="Street" data-vi="Đường phố">Street</span></div></div>
       </div>
       <div class="look-cap">
         <h3 data-en="Bleached crop" data-vi="Tóc bạch kim">Bleached crop</h3>
         <p data-en="Washed denim shorts · retro runners" data-vi="Short denim wash · giày retro">Washed denim shorts · retro runners</p>
+        <p class="look-themes-m" data-en="Sport · Culture · Street" data-vi="Thể thao · Văn hoá · Đường phố">Sport · Culture · Street</p>
       </div>
-    </button>
-    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-2.jpg" data-label="Model 02 — Curly fade" aria-label="Model 02: Curly fade. Open the full character sheet">
+    </article>
+    <article class="look">
       <div class="look-img">
+        <button class="look-open" type="button" data-sheet="images/ai-fashion/sheet-2.jpg" data-label="Model 02 — Curly fade" aria-label="Model 02: Curly fade. Open the full character sheet">
+          <img src="images/ai-fashion/look-2.jpg" alt="AI model 02, front and side view: curly fade, black denim shorts · silver runners" loading="lazy" width="600" height="800">
+          <img class="face" src="images/ai-fashion/face-2.jpg" alt="" loading="lazy" width="600" height="800">
+        </button>
         <span class="look-tag">Model 02</span>
-        <img src="images/ai-fashion/look-2.jpg" alt="AI model 02, front and side view: curly fade, black denim shorts · silver runners" loading="lazy" width="600" height="800">
-        <img class="face" src="images/ai-fashion/face-2.jpg" alt="" loading="lazy" width="600" height="800">
+        <button class="look-heart" type="button" aria-pressed="false" data-id="model-02" aria-label="Like Model 02"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
+        <div class="look-themes"><small data-en="Themes" data-vi="Chủ đề">Themes</small><div><span data-en="Sport" data-vi="Thể thao">Sport</span><span data-en="Culture" data-vi="Văn hoá">Culture</span><span data-en="Street" data-vi="Đường phố">Street</span></div></div>
       </div>
       <div class="look-cap">
         <h3 data-en="Curly fade" data-vi="Tóc xoăn fade">Curly fade</h3>
         <p data-en="Black denim shorts · silver runners" data-vi="Short denim đen · giày chạy màu bạc">Black denim shorts · silver runners</p>
+        <p class="look-themes-m" data-en="Sport · Culture · Street" data-vi="Thể thao · Văn hoá · Đường phố">Sport · Culture · Street</p>
       </div>
-    </button>
-    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-3.jpg" data-label="Model 03 — Curly mullet" aria-label="Model 03: Curly mullet. Open the full character sheet">
+    </article>
+    <article class="look">
       <div class="look-img">
+        <button class="look-open" type="button" data-sheet="images/ai-fashion/sheet-3.jpg" data-label="Model 03 — Curly mullet" aria-label="Model 03: Curly mullet. Open the full character sheet">
+          <img src="images/ai-fashion/look-3.jpg" alt="AI model 03, front and side view: curly mullet, baggy jeans · leather shoes · tattoos" loading="lazy" width="600" height="800">
+          <img class="face" src="images/ai-fashion/face-3.jpg" alt="" loading="lazy" width="600" height="800">
+        </button>
         <span class="look-tag">Model 03</span>
-        <img src="images/ai-fashion/look-3.jpg" alt="AI model 03, front and side view: curly mullet, baggy jeans · leather shoes · tattoos" loading="lazy" width="600" height="800">
-        <img class="face" src="images/ai-fashion/face-3.jpg" alt="" loading="lazy" width="600" height="800">
+        <button class="look-heart" type="button" aria-pressed="false" data-id="model-03" aria-label="Like Model 03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
+        <div class="look-themes"><small data-en="Themes" data-vi="Chủ đề">Themes</small><div><span data-en="Sport" data-vi="Thể thao">Sport</span><span data-en="Culture" data-vi="Văn hoá">Culture</span><span data-en="Street" data-vi="Đường phố">Street</span></div></div>
       </div>
       <div class="look-cap">
         <h3 data-en="Curly mullet" data-vi="Mullet xoăn">Curly mullet</h3>
         <p data-en="Baggy jeans · leather shoes · tattoos" data-vi="Jeans ống rộng · giày da · hình xăm">Baggy jeans · leather shoes · tattoos</p>
+        <p class="look-themes-m" data-en="Sport · Culture · Street" data-vi="Thể thao · Văn hoá · Đường phố">Sport · Culture · Street</p>
       </div>
-    </button>
-    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-4.jpg" data-label="Model 04 — Slick back" aria-label="Model 04: Slick back. Open the full character sheet">
+    </article>
+    <article class="look">
       <div class="look-img">
+        <button class="look-open" type="button" data-sheet="images/ai-fashion/sheet-4.jpg" data-label="Model 04 — Slick back" aria-label="Model 04: Slick back. Open the full character sheet">
+          <img src="images/ai-fashion/look-4.jpg" alt="AI model 04, front and side view: slick back, cargo shorts · work boots" loading="lazy" width="600" height="800">
+          <img class="face" src="images/ai-fashion/face-4.jpg" alt="" loading="lazy" width="600" height="800">
+        </button>
         <span class="look-tag">Model 04</span>
-        <img src="images/ai-fashion/look-4.jpg" alt="AI model 04, front and side view: slick back, cargo shorts · work boots" loading="lazy" width="600" height="800">
-        <img class="face" src="images/ai-fashion/face-4.jpg" alt="" loading="lazy" width="600" height="800">
+        <button class="look-heart" type="button" aria-pressed="false" data-id="model-04" aria-label="Like Model 04"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
+        <div class="look-themes"><small data-en="Themes" data-vi="Chủ đề">Themes</small><div><span data-en="Sport" data-vi="Thể thao">Sport</span><span data-en="Culture" data-vi="Văn hoá">Culture</span><span data-en="Street" data-vi="Đường phố">Street</span></div></div>
       </div>
       <div class="look-cap">
         <h3 data-en="Slick back" data-vi="Tóc vuốt ngược">Slick back</h3>
         <p data-en="Cargo shorts · work boots" data-vi="Short túi hộp · giày boots">Cargo shorts · work boots</p>
+        <p class="look-themes-m" data-en="Sport · Culture · Street" data-vi="Thể thao · Văn hoá · Đường phố">Sport · Culture · Street</p>
       </div>
-    </button>
-    <button class="look" type="button" data-sheet="images/ai-fashion/sheet-5.jpg" data-label="Model 05 — Mature look" aria-label="Model 05: Mature look. Open the full character sheet">
+    </article>
+    <article class="look">
       <div class="look-img">
+        <button class="look-open" type="button" data-sheet="images/ai-fashion/sheet-5.jpg" data-label="Model 05 — Mature look" aria-label="Model 05: Mature look. Open the full character sheet">
+          <img src="images/ai-fashion/look-5.jpg" alt="AI model 05, front and side view: mature look, same cargo fit, an older face" loading="lazy" width="600" height="800">
+          <img class="face" src="images/ai-fashion/face-5.jpg" alt="" loading="lazy" width="600" height="800">
+        </button>
         <span class="look-tag">Model 05</span>
-        <img src="images/ai-fashion/look-5.jpg" alt="AI model 05, front and side view: mature look, same cargo fit, an older face" loading="lazy" width="600" height="800">
-        <img class="face" src="images/ai-fashion/face-5.jpg" alt="" loading="lazy" width="600" height="800">
+        <button class="look-heart" type="button" aria-pressed="false" data-id="model-05" aria-label="Like Model 05"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
+        <div class="look-themes"><small data-en="Themes" data-vi="Chủ đề">Themes</small><div><span data-en="Sport" data-vi="Thể thao">Sport</span><span data-en="Culture" data-vi="Văn hoá">Culture</span><span data-en="Street" data-vi="Đường phố">Street</span></div></div>
       </div>
       <div class="look-cap">
         <h3 data-en="Mature look" data-vi="Gương mặt trung niên">Mature look</h3>
         <p data-en="Same cargo fit, an older face" data-vi="Cùng outfit cargo, khác độ tuổi">Same cargo fit, an older face</p>
+        <p class="look-themes-m" data-en="Sport · Culture · Street" data-vi="Thể thao · Văn hoá · Đường phố">Sport · Culture · Street</p>
       </div>
-    </button>
+    </article>
   </div>
   <div class="wrap">
     <p class="look-statement reveal" data-en="Each model has a &lt;em&gt;character sheet&lt;/em&gt;: front, side, back and close-ups, so the same face shows up in every &lt;em&gt;video&lt;/em&gt; and every &lt;em&gt;product shot&lt;/em&gt;." data-vi="Mỗi người mẫu có một &lt;em&gt;character sheet&lt;/em&gt;: chính diện, nghiêng, sau lưng và cận mặt, để cùng một gương mặt xuất hiện trong mọi &lt;em&gt;video&lt;/em&gt; và mọi &lt;em&gt;ảnh sản phẩm&lt;/em&gt;.">Each model has a <em>character sheet</em>: front, side, back and close-ups, so the same face shows up in every <em>video</em> and every <em>product shot</em>.</p>
-    <p class="look-hint" data-en="Hover for the close-up · tap a model for the full sheet" data-vi="Rê chuột để xem cận mặt · bấm vào người mẫu để mở cả sheet">Hover for the close-up · tap a model for the full sheet</p>
+    <p class="look-hint" data-en="Hover for the close-up and themes · tap a model for the full sheet" data-vi="Rê chuột để xem cận mặt và chủ đề · bấm vào người mẫu để mở cả sheet">Hover for the close-up and themes · tap a model for the full sheet</p>
   </div>
   <dialog id="sheet-lb" aria-label="Character sheet">
     <img src="" alt="" width="1024" height="1024">
@@ -1036,12 +1078,26 @@
     const lb = document.getElementById('sheet-lb');
     if (!lb || typeof lb.showModal !== 'function') return;
     const img = lb.querySelector('img'), label = lb.querySelector('.lb-label');
-    document.querySelectorAll('.look').forEach(card => card.addEventListener('click', () => {
+    document.querySelectorAll('.look-open').forEach(card => card.addEventListener('click', () => {
       img.src = card.dataset.sheet; img.alt = card.dataset.label + ' — character sheet';
       label.textContent = card.dataset.label; lb.showModal();
     }));
     lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
     lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  })();
+  // ─── AI fashion lab: thả tim (nhớ trên máy người xem) ───
+  (function () {
+    let liked = [];
+    try { liked = JSON.parse(localStorage.getItem('kh-likes') || '[]'); } catch (e) {}
+    document.querySelectorAll('.look-heart').forEach(btn => {
+      if (liked.includes(btn.dataset.id)) btn.setAttribute('aria-pressed', 'true');
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', on);
+        liked = on ? [...new Set([...liked, btn.dataset.id])] : liked.filter(x => x !== btn.dataset.id);
+        try { localStorage.setItem('kh-likes', JSON.stringify(liked)); } catch (e) {}
+      });
+    });
   })();
 </script>
 </body>
