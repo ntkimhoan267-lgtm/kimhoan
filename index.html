@@ -326,6 +326,23 @@
   .studio-sub { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 72px 0 20px; flex-wrap: wrap; }
   .studio-sub h3 { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.2; }
   .studio-sub p { font-size: .85rem; color: var(--text-mid); }
+  .film-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .film-tab { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.5); color: var(--text-mid); }
+  .film-tab:hover { border-color: var(--navy); color: var(--navy); }
+  .film-tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--yellow); }
+  .film-grid { display: grid; grid-template-columns: 1fr; gap: 3px; padding: 0 3px; }
+  @media (min-width: 640px) { .film-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .film-grid { grid-template-columns: repeat(4, 1fr); } }
+  .film[hidden] { display: none; }
+  .film-media { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--navy); }
+  .film-media button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+  .film-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s ease; }
+  .film:hover .film-media video { transform: scale(1.03); }
+  .film-badge { position: absolute; top: 10px; left: 10px; z-index: 1; pointer-events: none; background: var(--cream); font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 8px; }
+  .film-dur { position: absolute; right: 10px; bottom: 10px; z-index: 1; pointer-events: none; font-family: var(--mono); font-size: .62rem; color: var(--cream); background: rgba(13,27,62,.7); padding: 3px 7px; }
+  .film-cap { padding: 12px 14px 8px; }
+  .film-cap h4 { font-size: .95rem; font-weight: 600; line-height: 1.3; }
+  .film-cap p { font-size: .8rem; color: var(--text-mid); margin-top: 2px; }
   .roster-wrap { position: relative; }
   .roster { display: flex; gap: 3px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 3px 6px; scrollbar-width: none; }
   .roster::-webkit-scrollbar { display: none; }
@@ -469,15 +486,15 @@
 <section id="ai-studio">
   <div class="studio-banner">
     <div class="studio-film">
-      <video src="images/ai-fashion/films/win3.mp4" poster="images/ai-fashion/films/win3.jpg" muted loop playsinline autoplay preload="metadata" aria-label="AI campaign film featuring virtual model Win 03"></video>
-      <span class="now"><span data-en="Now playing · Win 03" data-vi="Đang phát · Win 03">Now playing · Win 03</span></span>
+      <video src="images/ai-fashion/films/sport-kc1-john1.mp4" poster="images/ai-fashion/films/sport-kc1-john1.jpg" muted loop playsinline autoplay preload="metadata" aria-label="AI campaign film for a Mexico soccer jersey, starring virtual models Kim Clark 01 and John 01"></video>
+      <span class="now"><span data-en="Now playing · Kim Clark 01 &amp; John 01" data-vi="Đang phát · Kim Clark 01 &amp; John 01">Now playing · Kim Clark 01 &amp; John 01</span></span>
     </div>
     <div class="studio-copy reveal">
       <div class="eyebrow" data-en="Featured · AI fashion studio" data-vi="Nổi bật · AI fashion studio">Featured · AI fashion studio</div>
       <h2 class="h2" data-en="AI fashion campaigns, &lt;em&gt;cast, styled and filmed&lt;/em&gt; without a studio." data-vi="Chiến dịch thời trang AI: &lt;em&gt;casting, styling, quay phim&lt;/em&gt; mà không cần studio.">AI fashion campaigns, <em>cast, styled and filmed</em> without a studio.</h2>
       <p class="lead" data-en="End-to-end AI production for apparel brands: I build a roster of virtual models, lock each identity with a turnaround sheet, style them for every collection and turn the stills into short campaign films for Sport, Culture and Street style drops." data-vi="Sản xuất trọn quy trình bằng AI cho thương hiệu thời trang: mình dựng dàn người mẫu ảo, khoá nhận diện từng người bằng turnaround sheet, phối đồ theo từng bộ sưu tập rồi biến ảnh tĩnh thành video chiến dịch ngắn cho các đợt hàng Thể thao, Văn hoá, Đường phố.">End-to-end AI production for apparel brands: I build a roster of virtual models, lock each identity with a turnaround sheet, style them for every collection and turn the stills into short campaign films for Sport, Culture and Street style drops.</p>
       <div class="btns">
-        <button type="button" class="btn btn-primary studio-play" data-src="images/ai-fashion/films/win3.mp4" data-label="Win 03 — campaign film" data-en="▶ Play with sound" data-vi="▶ Xem có tiếng">▶ Play with sound</button>
+        <button type="button" class="btn btn-primary studio-play" data-src="images/ai-fashion/films/sport-kc1-john1.mp4" data-label="Sport — Kim Clark 01 &amp; John 01" data-en="▶ Play with sound" data-vi="▶ Xem có tiếng">▶ Play with sound</button>
         <a href="#roster" class="btn btn-ghost" data-en="Meet the cast ↓" data-vi="Xem dàn người mẫu ↓">Meet the cast ↓</a>
       </div>
     </div>
@@ -488,6 +505,113 @@
       <div class="chips"><span class="chip" data-en="Virtual model casting" data-vi="Casting người mẫu ảo">Virtual model casting</span><span class="chip" data-en="Character consistency" data-vi="Đồng nhất nhân vật">Character consistency</span><span class="chip" data-en="Turnaround sheets" data-vi="Turnaround sheet">Turnaround sheets</span><span class="chip" data-en="Image-to-video" data-vi="Image-to-video">Image-to-video</span><span class="chip" data-en="Multi-character scenes" data-vi="Cảnh nhiều nhân vật">Multi-character scenes</span><span class="chip" data-en="Art direction" data-vi="Chỉ đạo hình ảnh">Art direction</span><span class="chip" data-en="Short-form video ads" data-vi="Quảng cáo video ngắn">Short-form video ads</span></div>
       <div class="stats"><div class="stat"><b>15</b><span data-en="virtual models, each with a turnaround sheet" data-vi="người mẫu ảo, mỗi người một turnaround sheet">virtual models, each with a turnaround sheet</span></div><div class="stat"><b>8</b><span data-en="campaign films" data-vi="video chiến dịch">campaign films</span></div><div class="stat"><b>3</b><span data-en="collections: Sport, Culture, Street style" data-vi="bộ sưu tập: Thể thao, Văn hoá, Đường phố">collections: Sport, Culture, Street style</span></div><div class="stat"><b>0</b><span data-en="studio days or photoshoots" data-vi="ngày thuê studio hay buổi chụp">studio days or photoshoots</span></div></div>
     </div>
+    <div class="studio-sub" id="films">
+      <div>
+        <h3 data-en="Campaign films" data-vi="Video chiến dịch">Campaign films</h3>
+        <p data-en="A Mexico soccer jersey campaign across three collections, plus a faith-tee drop. Ad-ready cuts with on-screen captions." data-vi="Chiến dịch áo đấu Mexico trải dài ba bộ sưu tập, thêm một đợt áo Believe. Bản dựng sẵn để chạy quảng cáo, có phụ đề trên hình.">A Mexico soccer jersey campaign across three collections, plus a faith-tee drop. Ad-ready cuts with on-screen captions.</p>
+      </div>
+      <div class="film-tabs" role="group" aria-label="Filter films"><button type="button" class="film-tab" data-filter="all" aria-pressed="true" data-en="All" data-vi="Tất cả">All</button><button type="button" class="film-tab" data-filter="sport" aria-pressed="false" data-en="Sport" data-vi="Thể thao">Sport</button><button type="button" class="film-tab" data-filter="culture" aria-pressed="false" data-en="Culture" data-vi="Văn hoá">Culture</button><button type="button" class="film-tab" data-filter="street" aria-pressed="false" data-en="Street style" data-vi="Đường phố">Street style</button></div>
+    </div>
+  </div>
+  <div class="film-grid reveal">
+      <article class="film" data-theme="sport">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/sport-kc1-john1.jpg" src="images/ai-fashion/films/sport-kc1-john1.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/sport-kc1-john1.mp4" data-label="Sport — Mexico jersey · gym &amp; trail" aria-label="Play Mexico jersey · gym &amp; trail with sound"></button>
+          <span class="film-badge" data-en="Sport" data-vi="Thể thao">Sport</span>
+          <span class="film-dur">0:22</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · gym &amp;amp; trail" data-vi="Áo đấu Mexico · phòng gym &amp;amp; đường đồi">Mexico jersey · gym &amp; trail</h4>
+          <p data-en="Cast: Kim Clark 01, John 01" data-vi="Diễn viên: Kim Clark 01, John 01">Cast: Kim Clark 01, John 01</p>
+        </div>
+      </article>
+      <article class="film" data-theme="sport">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/sport2.jpg" src="images/ai-fashion/films/sport2.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/sport2.mp4" data-label="Sport — Mexico jersey · tennis court" aria-label="Play Mexico jersey · tennis court with sound"></button>
+          <span class="film-badge" data-en="Sport" data-vi="Thể thao">Sport</span>
+          <span class="film-dur">0:20</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · tennis court" data-vi="Áo đấu Mexico · sân tennis">Mexico jersey · tennis court</h4>
+          <p data-en="Cast: original characters" data-vi="Diễn viên: nhân vật riêng">Cast: original characters</p>
+        </div>
+      </article>
+      <article class="film" data-theme="sport">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/win1.jpg" src="images/ai-fashion/films/win1.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/win1.mp4" data-label="Sport — Mexico jersey · pool hall" aria-label="Play Mexico jersey · pool hall with sound"></button>
+          <span class="film-badge" data-en="Sport" data-vi="Thể thao">Sport</span>
+          <span class="film-dur">0:19</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · pool hall" data-vi="Áo đấu Mexico · bàn bi-a">Mexico jersey · pool hall</h4>
+          <p data-en="Cast: Win 01" data-vi="Diễn viên: Win 01">Cast: Win 01</p>
+        </div>
+      </article>
+      <article class="film" data-theme="sport">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/win3.jpg" src="images/ai-fashion/films/win3.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/win3.mp4" data-label="Sport — Believe tee · community camp" aria-label="Play Believe tee · community camp with sound"></button>
+          <span class="film-badge" data-en="Sport" data-vi="Thể thao">Sport</span>
+          <span class="film-dur">0:15</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Believe tee · community camp" data-vi="Áo Believe · trại cộng đồng">Believe tee · community camp</h4>
+          <p data-en="Cast: Win 03" data-vi="Diễn viên: Win 03">Cast: Win 03</p>
+        </div>
+      </article>
+      <article class="film" data-theme="culture">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/culture-kc4-win2.jpg" src="images/ai-fashion/films/culture-kc4-win2.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/culture-kc4-win2.mp4" data-label="Culture — Mexico jersey · street market &amp; DJ" aria-label="Play Mexico jersey · street market &amp; DJ with sound"></button>
+          <span class="film-badge" data-en="Culture" data-vi="Văn hoá">Culture</span>
+          <span class="film-dur">0:18</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · street market &amp;amp; DJ" data-vi="Áo đấu Mexico · chợ phố &amp;amp; DJ">Mexico jersey · street market &amp; DJ</h4>
+          <p data-en="Cast: Kim Clark 04, Win 02" data-vi="Diễn viên: Kim Clark 04, Win 02">Cast: Kim Clark 04, Win 02</p>
+        </div>
+      </article>
+      <article class="film" data-theme="culture">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/culture2.jpg" src="images/ai-fashion/films/culture2.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/culture2.mp4" data-label="Culture — Mexico jersey · roots &amp; fiesta" aria-label="Play Mexico jersey · roots &amp; fiesta with sound"></button>
+          <span class="film-badge" data-en="Culture" data-vi="Văn hoá">Culture</span>
+          <span class="film-dur">0:24</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · roots &amp;amp; fiesta" data-vi="Áo đấu Mexico · cội nguồn &amp;amp; lễ hội">Mexico jersey · roots &amp; fiesta</h4>
+          <p data-en="Cast: original characters" data-vi="Diễn viên: nhân vật riêng">Cast: original characters</p>
+        </div>
+      </article>
+      <article class="film" data-theme="culture">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/film1205.jpg" src="images/ai-fashion/films/film1205.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/film1205.mp4" data-label="Culture — Mexico jersey · artisan crafts" aria-label="Play Mexico jersey · artisan crafts with sound"></button>
+          <span class="film-badge" data-en="Culture" data-vi="Văn hoá">Culture</span>
+          <span class="film-dur">0:24</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · artisan crafts" data-vi="Áo đấu Mexico · làng nghề thủ công">Mexico jersey · artisan crafts</h4>
+          <p data-en="Cast: original characters" data-vi="Diễn viên: nhân vật riêng">Cast: original characters</p>
+        </div>
+      </article>
+      <article class="film" data-theme="street">
+        <div class="film-media">
+          <video muted loop playsinline preload="none" poster="images/ai-fashion/films/street-ana2-elon1.jpg" src="images/ai-fashion/films/street-ana2-elon1.mp4"></video>
+          <button type="button" class="studio-play" data-src="images/ai-fashion/films/street-ana2-elon1.mp4" data-label="Street style — Mexico jersey · colour-block streets" aria-label="Play Mexico jersey · colour-block streets with sound"></button>
+          <span class="film-badge" data-en="Street style" data-vi="Đường phố">Street style</span>
+          <span class="film-dur">0:19</span>
+        </div>
+        <div class="film-cap">
+          <h4 data-en="Mexico jersey · colour-block streets" data-vi="Áo đấu Mexico · phố nhiều màu">Mexico jersey · colour-block streets</h4>
+          <p data-en="Cast: Ana 02, Elon 01" data-vi="Diễn viên: Ana 02, Elon 01">Cast: Ana 02, Elon 01</p>
+        </div>
+      </article>
+  </div>
+  <div class="wrap">
     <div class="studio-sub" id="roster">
       <h3 data-en="Virtual model roster" data-vi="Dàn người mẫu ảo">Virtual model roster</h3>
       <p data-en="15 models · hover for the close-up and collections · tap for the full sheet" data-vi="15 người mẫu · rê chuột xem cận mặt và bộ sưu tập · bấm để mở cả sheet">15 models · hover for the close-up and collections · tap for the full sheet</p>
@@ -600,12 +724,12 @@
           </button>
           <span class="look-tag">Win 03</span>
           <button class="look-heart" type="button" aria-pressed="false" data-id="win3" aria-label="Like Win 03"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
-          <div class="look-themes"><small data-en="Featured in" data-vi="Xuất hiện trong">Featured in</small><div><span data-en="Solo campaign film" data-vi="Video chiến dịch riêng">Solo campaign film</span></div></div>
+          <div class="look-themes"><small data-en="Featured in" data-vi="Xuất hiện trong">Featured in</small><div><span data-en="Sport film" data-vi="Video Thể thao">Sport film</span></div></div>
         </div>
         <div class="look-cap">
           <h3 data-en="Curly mullet" data-vi="Mullet xoăn">Curly mullet</h3>
           <p data-en="Baggy jeans · leather shoes" data-vi="Jeans ống rộng · giày da">Baggy jeans · leather shoes</p>
-          <p class="look-themes-m" data-en="Featured in: Solo campaign film" data-vi="Xuất hiện trong: Video chiến dịch riêng">Featured in: Solo campaign film</p>
+          <p class="look-themes-m" data-en="Featured in: Sport film" data-vi="Xuất hiện trong: Video Thể thao">Featured in: Sport film</p>
         </div>
       </article>
       <article class="look">
@@ -616,12 +740,12 @@
           </button>
           <span class="look-tag">Win 01</span>
           <button class="look-heart" type="button" aria-pressed="false" data-id="win1" aria-label="Like Win 01"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.2 4.5 6.7 4.5c2.1 0 3.5 1.2 4.3 2.5h2c.8-1.3 2.2-2.5 4.3-2.5 3.5 0 5.4 3.5 4.1 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke-linejoin="round"/></svg></button>
-          <div class="look-themes"><small data-en="Featured in" data-vi="Xuất hiện trong">Featured in</small><div><span data-en="Solo campaign film" data-vi="Video chiến dịch riêng">Solo campaign film</span></div></div>
+          <div class="look-themes"><small data-en="Featured in" data-vi="Xuất hiện trong">Featured in</small><div><span data-en="Sport film" data-vi="Video Thể thao">Sport film</span></div></div>
         </div>
         <div class="look-cap">
           <h3 data-en="Bleached crop" data-vi="Tóc bạch kim">Bleached crop</h3>
           <p data-en="Washed denim shorts · retro runners" data-vi="Short denim wash · giày retro">Washed denim shorts · retro runners</p>
-          <p class="look-themes-m" data-en="Featured in: Solo campaign film" data-vi="Xuất hiện trong: Video chiến dịch riêng">Featured in: Solo campaign film</p>
+          <p class="look-themes-m" data-en="Featured in: Sport film" data-vi="Xuất hiện trong: Video Thể thao">Featured in: Sport film</p>
         </div>
       </article>
       <article class="look">
@@ -1316,6 +1440,21 @@
       prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * .8, behavior: 'smooth' }));
       next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * .8, behavior: 'smooth' }));
       track.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+    }
+  })();
+  // ─── AI fashion studio: lọc video theo chủ đề, rê chuột để xem trước ───
+  (function () {
+    const tabs = document.querySelectorAll('.film-tab'), films = document.querySelectorAll('.film');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.setAttribute('aria-pressed', x === t));
+      films.forEach(f => { f.hidden = t.dataset.filter !== 'all' && f.dataset.theme !== t.dataset.filter; });
+    }));
+    if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      films.forEach(f => {
+        const v = f.querySelector('video');
+        f.addEventListener('mouseenter', () => v.play().catch(() => {}));
+        f.addEventListener('mouseleave', () => v.pause());
+      });
     }
   })();
 </script>
